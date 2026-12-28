@@ -1,0 +1,12 @@
+{
+  "spec": "azb-Arab-IR",
+  "version": "1.0.0",
+  "stats": {
+    "hunspell_stems": 83711,
+    "keyman_words": 35000,
+    "android_words": 35000,
+    "web_words": 20000,
+    "web_bigrams": 1785,
+    "web_gz_kb": 125.5
+  }
+}

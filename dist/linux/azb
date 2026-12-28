@@ -1,0 +1,59 @@
+// South Azerbaijani (ON7 / ISIRI 9141+) XKB Keyboard Layout
+// User-level install (Wayland & X11, no sudo): copy to ~/.config/xkb/symbols/azb
+// Activate on X11: setxkbmap -layout azb
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1] = "South Azerbaijani (ON7)";
+
+    key <TLDE> { [ U200D   , U00D7   , U0060   , U0060    ] };
+    key <AE01> { [ U06F1   , U0021   , 1       , 1        ] };
+    key <AE02> { [ U06F2   , U066C   , 2       , 2        ] };
+    key <AE03> { [ U06F3   , U066B   , 3       , 3        ] };
+    key <AE04> { [ U06F4   , UFDFC   , 4       , 4        ] };
+    key <AE05> { [ U06F5   , U066A   , 5       , 5        ] };
+    key <AE06> { [ U06F6   , U00D7   , 6       , 6        ] };
+    key <AE07> { [ U06F7   , U060C   , 7       , 7        ] };
+    key <AE08> { [ U06F8   , U002A   , 8       , 8        ] };
+    key <AE09> { [ U06F9   , U0029   , 9       , 9        ] };
+    key <AE10> { [ U06F0   , U0028   , 0       , 0        ] };
+    key <AE11> { [ U002D   , U0640   , U2013   , U2013    ] };
+    key <AE12> { [ U003D   , U002B   , U2014   , U2014    ] };
+    key <AD01> { [ U0636   , U0652   , U0652   , U0652    ] };
+    key <AD02> { [ U0635   , U064F   , U064F   , U064F    ] };
+    key <AD03> { [ U062B   , U064E   , U064E   , U064E    ] };
+    key <AD04> { [ U0642   , U0650   , U0650   , U0650    ] };
+    key <AD05> { [ U0641   , U0651   , U0651   , U0651    ] };
+    key <AD06> { [ U063A   , U061B   , U063A   , U063A    ] };
+    key <AD07> { [ U0639   , U064F   , U064F   , U064F    ] };
+    key <AD08> { [ U0647   , U06CE   , U06CE   , U06CE    ] };
+    key <AD09> { [ U062E   , U0652   , U0652   , U0652    ] };
+    key <AD10> { [ U062D   , U0624   , U0624   , U0624    ] };
+    key <AD11> { [ U062C   , U00AB   , U005B   , U005B    ] };
+    key <AD12> { [ U0686   , U00BB   , U005D   , U005D    ] };
+    key <BKSL> { [ U067E   , U007C   , U200C   , U200C    ] };
+    key <AC01> { [ U0634   , U0623   , U0634   , U0634    ] };
+    key <AC02> { [ U0633   , U0625   , U0633   , U0633    ] };
+    key <AC03> { [ U06CC   , U0626   , U06CE   , U06CE    ] };
+    key <AC04> { [ U0628   , U067E   , U0628   , U0628    ] };
+    key <AC05> { [ U0644   , U0644   , U0644   , U0644    ] };
+    key <AC06> { [ U0627   , U0622   , U0622   , U0622    ] };
+    key <AC07> { [ U062A   , U060C   , U062A   , U062A    ] };
+    key <AC08> { [ U0646   , U06AD   , U06AD   , U06AD    ] };
+    key <AC09> { [ U0645   , U061B   , U0645   , U0645    ] };
+    key <AC10> { [ U06A9   , U003A   , U003B   , U003B    ] };
+    key <AC11> { [ U06AF   , U061B   , U06AD   , U06AD    ] };
+    key <AB01> { [ U0638   , U0626   , U0638   , U0638    ] };
+    key <AB02> { [ U0637   , U064F   , U0637   , U0637    ] };
+    key <AB03> { [ U0632   , U0698   , U0698   , U0698    ] };
+    key <AB04> { [ U0631   , U0624   , U06C6   , U06C6    ] };
+    key <AB05> { [ U0630   , U200C   , U200C   , U200C    ] };
+    key <AB06> { [ U062F   , U0621   , U062F   , U062F    ] };
+    key <AB07> { [ U067E   , U0626   , U0626   , U0626    ] };
+    key <AB08> { [ U0648   , U0652   , U064F   , U064F    ] };
+    key <AB09> { [ U002E   , U060C   , U002E   , U002E    ] };
+    key <AB10> { [ U002F   , U061F   , U061F   , U061F    ] };
+    key <SPCE> { [ space   , U200C   , U200C   , U200C    ] };
+
+    include "level3(ralt_switch)"
+};

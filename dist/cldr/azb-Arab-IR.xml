@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Unicode CLDR LDML Part 7 Keyboard Definition (UTS #35)
+  Locale: azb-Arab-IR (South Azerbaijani (ON7 / ISIRI 9141+) / جنوبی آذربایجان تورکجه‌سی)
+  Generated from ON7 single-source layout specification (https://github.com/aminkh17/azb-language-pack)
+-->
+<keyboard3 conformsTo="46" locale="azb-Arab-IR">
+  <info author="ON7 / Yurdum Contributors" name="South Azerbaijani (ON7 / ISIRI 9141+)" indicator="تور" layout="ISIRI-9141-AZB" />
+  <version number="1.0.0" />
+
+  <keys>
+    <key id="e00-base" output="\u{200D}" />
+    <key id="e00-shift" output="×" />
+    <key id="e00-alt" output="`" />
+    <key id="e01-base" output="۱" />
+    <key id="e01-shift" output="!" />
+    <key id="e01-alt" output="1" />
+    <key id="e02-base" output="۲" />
+    <key id="e02-shift" output="٬" />
+    <key id="e02-alt" output="2" />
+    <key id="e03-base" output="۳" />
+    <key id="e03-shift" output="٫" />
+    <key id="e03-alt" output="3" />
+    <key id="e04-base" output="۴" />
+    <key id="e04-shift" output="﷼" />
+    <key id="e04-alt" output="4" />
+    <key id="e05-base" output="۵" />
+    <key id="e05-shift" output="٪" />
+    <key id="e05-alt" output="5" />
+    <key id="e06-base" output="۶" />
+    <key id="e06-shift" output="×" />
+    <key id="e06-alt" output="6" />
+    <key id="e07-base" output="۷" />
+    <key id="e07-shift" output="،" />
+    <key id="e07-alt" output="7" />
+    <key id="e08-base" output="۸" />
+    <key id="e08-shift" output="*" />
+    <key id="e08-alt" output="8" />
+    <key id="e09-base" output="۹" />
+    <key id="e09-shift" output=")" />
+    <key id="e09-alt" output="9" />
+    <key id="e10-base" output="۰" />
+    <key id="e10-shift" output="(" />
+    <key id="e10-alt" output="0" />
+    <key id="e11-base" output="-" />
+    <key id="e11-shift" output="ـ" />
+    <key id="e11-alt" output="–" />
+    <key id="e12-base" output="=" />
+    <key id="e12-shift" output="+" />
+    <key id="e12-alt" output="—" />
+    <key id="d01-base" output="ض" />
+    <key id="d01-shift" output="\u{0652}" />
+    <key id="d01-alt" output="\u{0652}" />
+    <key id="d02-base" output="ص" />
+    <key id="d02-shift" output="\u{064F}" />
+    <key id="d02-alt" output="\u{064F}" />
+    <key id="d03-base" output="ث" />
+    <key id="d03-shift" output="\u{064E}" />
+    <key id="d03-alt" output="\u{064E}" />
+    <key id="d04-base" output="ق" />
+    <key id="d04-shift" output="\u{0650}" />
+    <key id="d04-alt" output="\u{0650}" />
+    <key id="d05-base" output="ف" />
+    <key id="d05-shift" output="\u{0651}" />
+    <key id="d05-alt" output="\u{0651}" />
+    <key id="d06-base" output="غ" />
+    <key id="d06-shift" output="؛" />
+    <key id="d06-alt" output="غ" />
+    <key id="d07-base" output="ع" />
+    <key id="d07-shift" output="و\u{064F}" />
+    <key id="d07-alt" output="و\u{064F}" />
+    <key id="d08-base" output="ه" />
+    <key id="d08-shift" output="ێ" />
+    <key id="d08-alt" output="ێ" />
+    <key id="d09-base" output="خ" />
+    <key id="d09-shift" output="و\u{0652}" />
+    <key id="d09-alt" output="و\u{0652}" />
+    <key id="d10-base" output="ح" />
+    <key id="d10-shift" output="ؤ" />
+    <key id="d10-alt" output="ؤ" />
+    <key id="d11-base" output="ج" />
+    <key id="d11-shift" output="«" />
+    <key id="d11-alt" output="[" />
+    <key id="d12-base" output="چ" />
+    <key id="d12-shift" output="»" />
+    <key id="d12-alt" output="]" />
+    <key id="d13-base" output="پ" />
+    <key id="d13-shift" output="|" />
+    <key id="d13-alt" output="\u{200C}" />
+    <key id="c01-base" output="ش" />
+    <key id="c01-shift" output="أ" />
+    <key id="c01-alt" output="ش" />
+    <key id="c02-base" output="س" />
+    <key id="c02-shift" output="إ" />
+    <key id="c02-alt" output="س" />
+    <key id="c03-base" output="ی" />
+    <key id="c03-shift" output="ئ" />
+    <key id="c03-alt" output="ێ" />
+    <key id="c04-base" output="ب" />
+    <key id="c04-shift" output="پ" />
+    <key id="c04-alt" output="ب" />
+    <key id="c05-base" output="ل" />
+    <key id="c05-shift" output="لآ" />
+    <key id="c05-alt" output="ل" />
+    <key id="c06-base" output="ا" />
+    <key id="c06-shift" output="آ" />
+    <key id="c06-alt" output="آ" />
+    <key id="c07-base" output="ت" />
+    <key id="c07-shift" output="،" />
+    <key id="c07-alt" output="ت" />
+    <key id="c08-base" output="ن" />
+    <key id="c08-shift" output="ڭ" />
+    <key id="c08-alt" output="ڭ" />
+    <key id="c09-base" output="م" />
+    <key id="c09-shift" output="؛" />
+    <key id="c09-alt" output="م" />
+    <key id="c10-base" output="ک" />
+    <key id="c10-shift" output=":" />
+    <key id="c10-alt" output=";" />
+    <key id="c11-base" output="گ" />
+    <key id="c11-shift" output="؛" />
+    <key id="c11-alt" output="ڭ" />
+    <key id="b01-base" output="ظ" />
+    <key id="b01-shift" output="ئ" />
+    <key id="b01-alt" output="ظ" />
+    <key id="b02-base" output="ط" />
+    <key id="b02-shift" output="و\u{064F}" />
+    <key id="b02-alt" output="ط" />
+    <key id="b03-base" output="ز" />
+    <key id="b03-shift" output="ژ" />
+    <key id="b03-alt" output="ژ" />
+    <key id="b04-base" output="ر" />
+    <key id="b04-shift" output="ؤ" />
+    <key id="b04-alt" output="ۆ" />
+    <key id="b05-base" output="ذ" />
+    <key id="b05-shift" output="\u{200C}" />
+    <key id="b05-alt" output="\u{200C}" />
+    <key id="b06-base" output="د" />
+    <key id="b06-shift" output="ء" />
+    <key id="b06-alt" output="د" />
+    <key id="b07-base" output="پ" />
+    <key id="b07-shift" output="ئ" />
+    <key id="b07-alt" output="ئ" />
+    <key id="b08-base" output="و" />
+    <key id="b08-shift" output="و\u{0652}" />
+    <key id="b08-alt" output="و\u{064F}" />
+    <key id="b09-base" output="." />
+    <key id="b09-shift" output="،" />
+    <key id="b09-alt" output="." />
+    <key id="b10-base" output="/" />
+    <key id="b10-shift" output="؟" />
+    <key id="b10-alt" output="؟" />
+    <key id="a03-base" output=" " />
+    <key id="a03-shift" output="\u{200C}" />
+    <key id="a03-alt" output="\u{200C}" />
+  </keys>
+
+  <layers formId="iso">
+    <layer modifiers="none">
+        <row keys="e00-base e01-base e02-base e03-base e04-base e05-base e06-base e07-base e08-base e09-base e10-base e11-base e12-base" />
+        <row keys="d01-base d02-base d03-base d04-base d05-base d06-base d07-base d08-base d09-base d10-base d11-base d12-base d13-base" />
+        <row keys="c01-base c02-base c03-base c04-base c05-base c06-base c07-base c08-base c09-base c10-base c11-base" />
+        <row keys="b01-base b02-base b03-base b04-base b05-base b06-base b07-base b08-base b09-base b10-base" />
+        <row keys="a03-base" />
+    </layer>
+    <layer modifiers="shift">
+        <row keys="e00-shift e01-shift e02-shift e03-shift e04-shift e05-shift e06-shift e07-shift e08-shift e09-shift e10-shift e11-shift e12-shift" />
+        <row keys="d01-shift d02-shift d03-shift d04-shift d05-shift d06-shift d07-shift d08-shift d09-shift d10-shift d11-shift d12-shift d13-shift" />
+        <row keys="c01-shift c02-shift c03-shift c04-shift c05-shift c06-shift c07-shift c08-shift c09-shift c10-shift c11-shift" />
+        <row keys="b01-shift b02-shift b03-shift b04-shift b05-shift b06-shift b07-shift b08-shift b09-shift b10-shift" />
+        <row keys="a03-shift" />
+    </layer>
+    <layer modifiers="altR">
+        <row keys="e00-alt e01-alt e02-alt e03-alt e04-alt e05-alt e06-alt e07-alt e08-alt e09-alt e10-alt e11-alt e12-alt" />
+        <row keys="d01-alt d02-alt d03-alt d04-alt d05-alt d06-alt d07-alt d08-alt d09-alt d10-alt d11-alt d12-alt d13-alt" />
+        <row keys="c01-alt c02-alt c03-alt c04-alt c05-alt c06-alt c07-alt c08-alt c09-alt c10-alt c11-alt" />
+        <row keys="b01-alt b02-alt b03-alt b04-alt b05-alt b06-alt b07-alt b08-alt b09-alt b10-alt" />
+        <row keys="a03-alt" />
+    </layer>
+  </layers>
+</keyboard3>

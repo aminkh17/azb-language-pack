@@ -1,0 +1,158 @@
+c South Azerbaijani (ON7 / ISIRI 9141+) Keyman Keyboard
+c Supports Windows, macOS, Linux, Web, iOS, and Android.
+store(&VERSION) '15.0'
+store(&NAME) 'South Azerbaijani (ON7)'
+store(&COPYRIGHT) '© 2026 ON7 / Yurdum Contributors (MIT)'
+store(&KEYBOARDVERSION) '1.0.0'
+store(&TARGETS) 'any'
+store(&KMW_RTL) '1'
+store(&LAYOUTFILE) 'azb_on7.keyman-touch-layout'
+store(&VISUALKEYBOARD) 'azb_on7.kvk'
+
+begin Unicode > use(main)
+
+group(main) using keys
++ [K_BKQUOTE] > U+200D
++ [SHIFT K_BKQUOTE] > U+00D7
++ [RALT K_BKQUOTE] > U+0060
++ [K_1] > U+06F1
++ [SHIFT K_1] > U+0021
++ [RALT K_1] > U+0031
++ [K_2] > U+06F2
++ [SHIFT K_2] > U+066C
++ [RALT K_2] > U+0032
++ [K_3] > U+06F3
++ [SHIFT K_3] > U+066B
++ [RALT K_3] > U+0033
++ [K_4] > U+06F4
++ [SHIFT K_4] > U+FDFC
++ [RALT K_4] > U+0034
++ [K_5] > U+06F5
++ [SHIFT K_5] > U+066A
++ [RALT K_5] > U+0035
++ [K_6] > U+06F6
++ [SHIFT K_6] > U+00D7
++ [RALT K_6] > U+0036
++ [K_7] > U+06F7
++ [SHIFT K_7] > U+060C
++ [RALT K_7] > U+0037
++ [K_8] > U+06F8
++ [SHIFT K_8] > U+002A
++ [RALT K_8] > U+0038
++ [K_9] > U+06F9
++ [SHIFT K_9] > U+0029
++ [RALT K_9] > U+0039
++ [K_0] > U+06F0
++ [SHIFT K_0] > U+0028
++ [RALT K_0] > U+0030
++ [K_HYPHEN] > U+002D
++ [SHIFT K_HYPHEN] > U+0640
++ [RALT K_HYPHEN] > U+2013
++ [K_EQUAL] > U+003D
++ [SHIFT K_EQUAL] > U+002B
++ [RALT K_EQUAL] > U+2014
++ [K_Q] > U+0636
++ [SHIFT K_Q] > U+0652
++ [RALT K_Q] > U+0652
++ [K_W] > U+0635
++ [SHIFT K_W] > U+064F
++ [RALT K_W] > U+064F
++ [K_E] > U+062B
++ [SHIFT K_E] > U+064E
++ [RALT K_E] > U+064E
++ [K_R] > U+0642
++ [SHIFT K_R] > U+0650
++ [RALT K_R] > U+0650
++ [K_T] > U+0641
++ [SHIFT K_T] > U+0651
++ [RALT K_T] > U+0651
++ [K_Y] > U+063A
++ [SHIFT K_Y] > U+061B
++ [RALT K_Y] > U+063A
++ [K_U] > U+0639
++ [SHIFT K_U] > U+0648 U+064F
++ [RALT K_U] > U+0648 U+064F
++ [K_I] > U+0647
++ [SHIFT K_I] > U+06CE
++ [RALT K_I] > U+06CE
++ [K_O] > U+062E
++ [SHIFT K_O] > U+0648 U+0652
++ [RALT K_O] > U+0648 U+0652
++ [K_P] > U+062D
++ [SHIFT K_P] > U+0624
++ [RALT K_P] > U+0624
++ [K_LBRKT] > U+062C
++ [SHIFT K_LBRKT] > U+00AB
++ [RALT K_LBRKT] > U+005B
++ [K_RBRKT] > U+0686
++ [SHIFT K_RBRKT] > U+00BB
++ [RALT K_RBRKT] > U+005D
++ [K_BKSLASH] > U+067E
++ [SHIFT K_BKSLASH] > U+007C
++ [RALT K_BKSLASH] > U+200C
++ [K_A] > U+0634
++ [SHIFT K_A] > U+0623
++ [RALT K_A] > U+0634
++ [K_S] > U+0633
++ [SHIFT K_S] > U+0625
++ [RALT K_S] > U+0633
++ [K_D] > U+06CC
++ [SHIFT K_D] > U+0626
++ [RALT K_D] > U+06CE
++ [K_F] > U+0628
++ [SHIFT K_F] > U+067E
++ [RALT K_F] > U+0628
++ [K_G] > U+0644
++ [SHIFT K_G] > U+0644 U+0622
++ [RALT K_G] > U+0644
++ [K_H] > U+0627
++ [SHIFT K_H] > U+0622
++ [RALT K_H] > U+0622
++ [K_J] > U+062A
++ [SHIFT K_J] > U+060C
++ [RALT K_J] > U+062A
++ [K_K] > U+0646
++ [SHIFT K_K] > U+06AD
++ [RALT K_K] > U+06AD
++ [K_L] > U+0645
++ [SHIFT K_L] > U+061B
++ [RALT K_L] > U+0645
++ [K_COLON] > U+06A9
++ [SHIFT K_COLON] > U+003A
++ [RALT K_COLON] > U+003B
++ [K_QUOTE] > U+06AF
++ [SHIFT K_QUOTE] > U+061B
++ [RALT K_QUOTE] > U+06AD
++ [K_Z] > U+0638
++ [SHIFT K_Z] > U+0626
++ [RALT K_Z] > U+0638
++ [K_X] > U+0637
++ [SHIFT K_X] > U+0648 U+064F
++ [RALT K_X] > U+0637
++ [K_C] > U+0632
++ [SHIFT K_C] > U+0698
++ [RALT K_C] > U+0698
++ [K_V] > U+0631
++ [SHIFT K_V] > U+0624
++ [RALT K_V] > U+06C6
++ [K_B] > U+0630
++ [SHIFT K_B] > U+200C
++ [RALT K_B] > U+200C
++ [K_N] > U+062F
++ [SHIFT K_N] > U+0621
++ [RALT K_N] > U+062F
++ [K_M] > U+067E
++ [SHIFT K_M] > U+0626
++ [RALT K_M] > U+0626
++ [K_COMMA] > U+0648
++ [SHIFT K_COMMA] > U+0648 U+0652
++ [RALT K_COMMA] > U+0648 U+064F
++ [K_PERIOD] > U+002E
++ [SHIFT K_PERIOD] > U+060C
++ [RALT K_PERIOD] > U+002E
++ [K_SLASH] > U+002F
++ [SHIFT K_SLASH] > U+061F
++ [RALT K_SLASH] > U+061F
++ [K_SPACE] > U+0020
++ [SHIFT K_SPACE] > U+200C
++ [RALT K_SPACE] > U+200C

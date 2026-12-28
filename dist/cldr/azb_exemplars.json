@@ -1,0 +1,12 @@
+{
+  "locale": "azb-Arab-IR",
+  "cldrAlias": "az_Arab_IR",
+  "nativeName": "جنوبی آذربایجان تورکجه‌سی",
+  "exemplarCharacters": {
+    "main": "[آ ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ڭ ل م ن و ؤ {وْ} {وُ} ه ی ئ ێ]",
+    "auxiliary": "[أ إ ۆ ء ً ٌ ٍ َ ُ ِ ّ ْ ‌ ‍]",
+    "punctuation": "[\\- ‐ ‑ – — ، ؛ \\: ! ؟ . … « » ( ) \\[ \\] \\{ \\}]",
+    "numbers": "[۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ٫ ٬ ٪]"
+  },
+  "notes": "Follows standard South Azerbaijani (Varlıq / On7Sözlük) Perso-Arabic orthography: Persian/Turkic ک (U+06A9) and ی (U+06CC), explicit Turkic vowels وْ (o), ؤ (ö), وُ (u), ئ (e), ێ (ı), and velar ڭ (ng)."
+}
