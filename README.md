@@ -13,7 +13,7 @@ South Azerbaijani keyboard support across OS vendors (Samsung Keyboard, Gboard, 
 | Platform / Standard | Output Artifact | Highlights |
 | --- | --- | --- |
 | **Unicode CLDR** | `dist/cldr/azb-Arab-IR.xml`, `azb_exemplars.json` | Official LDML Part 7 (`<keyboard3>`) XML + exemplar sets ready for upstream CLDR submission |
-| **macOS** | `dist/macos/SouthAzerbaijani.keylayout` | Native macOS input source (`~/Library/Keyboard Layouts/`) with **single-key** `وْ`, `ؤ`, `وُ`, `ئ`, `ێ`, `ڭ`, `ZWNJ` |
+| **macOS** | `dist/macos/SouthAzerbaijani.bundle.zip` (`SouthAzerbaijani.keylayout`) | Native macOS `.bundle` (listed under **Azerbaijani** in System Settings) with XML 1.1, full Command QWERTY shortcuts, and **single-key** `وْ`, `ؤ`, `وُ`, `ئ`, `ێ`, `ڭ`, `ZWNJ` |
 | **Linux (X11 / Wayland)** | `dist/linux/azb` | User-level XKB layout (`~/.config/xkb/symbols/azb`, no `sudo` needed) |
 | **Windows** | `dist/windows/azb.klc` | UTF-16LE MSKLC layout source with `LIGATURE` table for single-keypress `وْ` and `وُ` |
 | **iOS / Android / Desktop (Keyman)** | `dist/keyman/azb_on7.{kmn,keyman-touch-layout,kps}` + `azb_wordlist.tsv` | Mobile touch layout (long-press `و → وْ/ؤ/وُ/ۆ`, `ی → ێ/ئ`, `ک → گ/ڭ`, dedicated `ZWNJ`) + 35,000-word lexical model |
@@ -43,11 +43,11 @@ Preserves standard Persian ISIRI 9141 base positions so existing typists have ze
 
 ## Installation Guides
 
-### macOS (Native Keyboard + System-Wide Spellcheck!)
+### macOS (Native Keyboard Bundle + System-Wide Spellcheck!)
 ```sh
-# 1. Install keyboard layout (then log out/in -> System Settings -> Keyboard -> Input Sources)
+# 1. Install keyboard bundle (then log out/in -> System Settings -> Keyboard -> Input Sources -> + -> Azerbaijani)
 mkdir -p ~/Library/"Keyboard Layouts"
-cp dist/macos/SouthAzerbaijani.keylayout ~/Library/"Keyboard Layouts"/
+unzip -o dist/macos/SouthAzerbaijani.bundle.zip -d ~/Library/"Keyboard Layouts"/
 
 # 2. Install native Hunspell spellcheck (Safari, Notes, Mail, Pages!)
 mkdir -p ~/Library/Spelling

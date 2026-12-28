@@ -22,8 +22,10 @@ import html
 import json
 import math
 import re
+import shutil
 import sqlite3
 import time
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
@@ -156,42 +158,128 @@ def build_cldr(spec: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 2. macOS Native .keylayout (supports multi-codepoint وْ / وُ in 1 keypress!)
+# 2. macOS Native .keylayout + .bundle (Ukelele-grade XML 1.1 + Command QWERTY)
 # ---------------------------------------------------------------------------
 def build_macos(spec: dict) -> None:
     out_dir = DIST / "macos"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Standard Return & Tab mappings (XML 1.0-safe; macOS handles Delete/Esc/Enter natively by keycode)
-    fixed_keys = [
-        (36, "&#x000D;"),  # Return
-        (48, "&#x0009;"),  # Tab
+    # Full US QWERTY map for Command shortcuts (Cmd+C/V/A/Z/X/Q/W/T/F/S work normally!)
+    mac_qwerty = {
+        50: "`", 18: "1", 19: "2", 20: "3", 21: "4", 23: "5", 22: "6", 26: "7",
+        28: "8", 25: "9", 29: "0", 27: "-", 24: "=",
+        12: "q", 13: "w", 14: "e", 15: "r", 17: "t", 16: "y", 32: "u", 34: "i",
+        31: "o", 35: "p", 33: "[", 30: "]", 42: "\\",
+        0: "a", 1: "s", 2: "d", 3: "f", 5: "g", 4: "h", 38: "j", 40: "k",
+        37: "l", 41: ";", 39: "'",
+        6: "z", 7: "x", 8: "c", 9: "v", 11: "b", 45: "n", 46: "m", 43: ",",
+        47: ".", 44: "/", 49: " ", 10: "`",
+    }
+
+    # Standard ASCII control layer (Ctrl+A..Z for Terminal / Emacs bindings)
+    mac_control = {
+        0: "&#x0001;", 11: "&#x0002;", 8: "&#x0003;", 2: "&#x0004;", 14: "&#x0005;",
+        3: "&#x0006;", 5: "&#x0007;", 4: "&#x0008;", 34: "&#x0009;", 38: "&#x000A;",
+        40: "&#x000B;", 37: "&#x000C;", 46: "&#x000D;", 45: "&#x000E;", 31: "&#x000F;",
+        35: "&#x0010;", 12: "&#x0011;", 15: "&#x0012;", 1: "&#x0013;", 17: "&#x0014;",
+        32: "&#x0015;", 9: "&#x0016;", 13: "&#x0017;", 7: "&#x0018;", 16: "&#x0019;",
+        6: "&#x001A;", 33: "&#x001B;", 42: "&#x001C;", 30: "&#x001D;", 22: "&#x001E;",
+        27: "&#x001F;", 49: " ",
+    }
+
+    # Essential control, navigation, function & numpad keys (valid in XML 1.1)
+    special_keys = [
+        (36, "&#x000D;"),   # Return
+        (48, "&#x0009;"),   # Tab
+        (51, "&#x0008;"),   # Delete / Backspace
+        (52, "&#x0003;"),   # PowerBook Enter
+        (53, "&#x001B;"),   # Escape
+        (65, "."),          # Numpad .
+        (66, "&#x001D;"),   # Numpad Right
+        (67, "*"),          # Numpad *
+        (69, "+"),          # Numpad +
+        (70, "&#x001C;"),   # Numpad Left
+        (71, "&#x001B;"),   # Clear
+        (72, "&#x001F;"),   # Numpad Down
+        (75, "/"),          # Numpad /
+        (76, "&#x0003;"),   # Numpad Enter
+        (77, "&#x001E;"),   # Numpad Up
+        (78, "-"),          # Numpad -
+        (81, "="),          # Numpad =
+        (82, "0"), (83, "1"), (84, "2"), (85, "3"), (86, "4"),
+        (87, "5"), (88, "6"), (89, "7"), (91, "8"), (92, "9"),
+        (96, "&#x0010;"), (97, "&#x0010;"), (98, "&#x0010;"), (99, "&#x0010;"),
+        (100, "&#x0010;"), (101, "&#x0010;"), (103, "&#x0010;"), (105, "&#x0010;"),
+        (106, "&#x0010;"), (107, "&#x0010;"), (109, "&#x0010;"), (111, "&#x0010;"),
+        (113, "&#x0010;"), (114, "&#x0005;"),  # Help
+        (115, "&#x0001;"),  # Home
+        (116, "&#x000B;"),  # Page Up
+        (117, "&#x007F;"),  # Forward Delete
+        (118, "&#x0010;"),
+        (119, "&#x0004;"),  # End
+        (120, "&#x0010;"),
+        (121, "&#x000C;"),  # Page Down
+        (122, "&#x0010;"),
+        (123, "&#x001C;"),  # Left Arrow
+        (124, "&#x001D;"),  # Right Arrow
+        (125, "&#x001F;"),  # Down Arrow
+        (126, "&#x001E;"),  # Up Arrow
     ]
 
-    def render_key_map(layer_name: str, idx: int) -> str:
+    def render_azb_map(layer_name: str, idx: int) -> str:
         lines = [f'    <keyMap index="{idx}">']
-        seen = set()
+        seen: set[int] = set()
         for k in spec["keys"]:
             mc = k["mac"]
             seen.add(mc)
             val = k[layer_name]
             lines.append(f'      <key code="{mc}" output="{xml_attr_escape(val)}" />')
-        for mc, ent in fixed_keys:
+        # ISO extra key (code 10) mirrors backtick/ZWNJ key (code 50)
+        if 10 not in seen:
+            iso_val = spec["keys"][0][layer_name]
+            lines.append(f'      <key code="10" output="{xml_attr_escape(iso_val)}" />')
+            seen.add(10)
+        for mc, ent in special_keys:
             if mc not in seen:
                 lines.append(f'      <key code="{mc}" output="{ent}" />')
+                seen.add(mc)
         lines.append("    </keyMap>")
         return "\n".join(lines)
 
-    keylayout = f"""<?xml version="1.0" encoding="UTF-8"?>
+    def render_static_map(mapping: dict[int, str], idx: int, raw_entities: bool = False) -> str:
+        lines = [f'    <keyMap index="{idx}">']
+        seen: set[int] = set()
+        for mc, val in sorted(mapping.items()):
+            seen.add(mc)
+            out_s = val if raw_entities else xml_attr_escape(val)
+            lines.append(f'      <key code="{mc}" output="{out_s}" />')
+        for mc, ent in special_keys:
+            if mc not in seen:
+                lines.append(f'      <key code="{mc}" output="{ent}" />')
+                seen.add(mc)
+        lines.append("    </keyMap>")
+        return "\n".join(lines)
+
+    def render_keylayout(kb_name: str) -> str:
+        return f"""<?xml version="1.1" encoding="UTF-8"?>
 <!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
 <!--
   South Azerbaijani (ON7 / ISIRI 9141+) macOS Keyboard Layout
-  Install: copy to ~/Library/Keyboard Layouts/ and log out/in,
-  then enable in System Settings -> Keyboard -> Input Sources -> Others.
+  Recommended install: copy SouthAzerbaijani.bundle to ~/Library/Keyboard Layouts/
+  Log out and back in, then enable under System Settings -> Keyboard -> Input Sources -> + -> Azerbaijani.
 -->
-<keyboard group="126" id="-17007" name="South Azerbaijani (ON7)" maxout="4">
+<keyboard group="126" id="-28676" name="{kb_name}" maxout="4">
   <layouts>
     <layout first="0" last="17" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="18" last="18" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="21" last="23" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="30" last="30" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="33" last="33" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="36" last="36" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="194" last="194" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="197" last="197" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="200" last="201" mapSet="azbMapSet" modifiers="commonModifiers" />
+    <layout first="206" last="207" mapSet="azbMapSet" modifiers="commonModifiers" />
   </layouts>
   <modifierMap id="commonModifiers" defaultIndex="0">
     <keyMapSelect mapIndex="0">
@@ -199,24 +287,94 @@ def build_macos(spec: dict) -> None:
       <modifier keys="caps" />
     </keyMapSelect>
     <keyMapSelect mapIndex="1">
-      <modifier keys="anyShift" />
-      <modifier keys="anyShift caps" />
+      <modifier keys="anyShift caps?" />
     </keyMapSelect>
     <keyMapSelect mapIndex="2">
-      <modifier keys="anyOption" />
-      <modifier keys="anyOption caps" />
-      <modifier keys="anyOption anyShift" />
+      <modifier keys="anyOption anyShift? caps?" />
+    </keyMapSelect>
+    <keyMapSelect mapIndex="3">
+      <modifier keys="command anyShift? anyOption? caps?" />
+    </keyMapSelect>
+    <keyMapSelect mapIndex="4">
+      <modifier keys="anyControl anyShift? anyOption? caps? command?" />
     </keyMapSelect>
   </modifierMap>
   <keyMapSet id="azbMapSet">
-{render_key_map("base", 0)}
-{render_key_map("shift", 1)}
-{render_key_map("alt", 2)}
+{render_azb_map("base", 0)}
+{render_azb_map("shift", 1)}
+{render_azb_map("alt", 2)}
+{render_static_map(mac_qwerty, 3, raw_entities=False)}
+{render_static_map(mac_control, 4, raw_entities=True)}
   </keyMapSet>
 </keyboard>
 """
-    (out_dir / "SouthAzerbaijani.keylayout").write_text(keylayout, encoding="utf-8")
-    print("  [macOS] Wrote dist/macos/SouthAzerbaijani.keylayout")
+
+    # 1. Loose .keylayout (for power users / Ukelele inspection)
+    (out_dir / "SouthAzerbaijani.keylayout").write_text(
+        render_keylayout("South Azerbaijani (ON7)"), encoding="utf-8"
+    )
+
+    # 2. Proper macOS .bundle (categorized under "Azerbaijani" in System Settings!)
+    bundle_dir = out_dir / "SouthAzerbaijani.bundle"
+    if bundle_dir.exists():
+        shutil.rmtree(bundle_dir)
+    contents = bundle_dir / "Contents"
+    res = contents / "Resources"
+    (res / "en.lproj").mkdir(parents=True, exist_ok=True)
+    (res / "az.lproj").mkdir(parents=True, exist_ok=True)
+
+    # Filename stem, <keyboard name="...">, and KLInfo_<stem> MUST match identically!
+    (res / "SouthAzerbaijani.keylayout").write_text(
+        render_keylayout("SouthAzerbaijani"), encoding="utf-8"
+    )
+
+    info_plist = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>CFBundleDevelopmentRegion</key>
+\t<string>en</string>
+\t<key>CFBundleIdentifier</key>
+\t<string>org.on7.keyboardlayout.southazerbaijani</string>
+\t<key>CFBundleInfoDictionaryVersion</key>
+\t<string>6.0</string>
+\t<key>CFBundleName</key>
+\t<string>SouthAzerbaijani</string>
+\t<key>CFBundlePackageType</key>
+\t<string>BNDL</string>
+\t<key>CFBundleShortVersionString</key>
+\t<string>0.2.0</string>
+\t<key>CFBundleVersion</key>
+\t<string>2</string>
+\t<key>KLInfo_SouthAzerbaijani</key>
+\t<dict>
+\t\t<key>TISInputSourceID</key>
+\t\t<string>org.on7.keyboardlayout.southazerbaijani.standard</string>
+\t\t<key>TISIntendedLanguage</key>
+\t\t<string>az</string>
+\t</dict>
+</dict>
+</plist>
+"""
+    (contents / "Info.plist").write_text(info_plist, encoding="utf-8")
+
+    # Localized display names (UTF-16 with BOM, standard macOS .strings format)
+    en_strings = '"SouthAzerbaijani" = "South Azerbaijani (ON7)";\n'
+    az_strings = '"SouthAzerbaijani" = "Cənubi Azərbaycan (ON7)";\n'
+    (res / "en.lproj" / "InfoPlist.strings").write_bytes(b"\xff\xfe" + en_strings.encode("utf-16-le"))
+    (res / "az.lproj" / "InfoPlist.strings").write_bytes(b"\xff\xfe" + az_strings.encode("utf-16-le"))
+
+    # Zip the .bundle cleanly for web download (preserves bundle folder intact on Safari!)
+    zip_path = out_dir / "SouthAzerbaijani.bundle.zip"
+    if zip_path.exists():
+        zip_path.unlink()
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for file_path in sorted(bundle_dir.rglob("*")):
+            if file_path.is_file():
+                arcname = file_path.relative_to(out_dir)
+                zf.write(file_path, arcname)
+
+    print("  [macOS] Wrote dist/macos/SouthAzerbaijani.keylayout & SouthAzerbaijani.bundle.zip")
 
 
 # ---------------------------------------------------------------------------
